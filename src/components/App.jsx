@@ -1,15 +1,19 @@
 import "../styles/App.css";
-
-import { getPublishedPosts, getPublishedPost } from "./services/Dashboard";
-
+import { useEffect, useState } from "react";
+import { getPublishedPosts } from "./services/Dashboard";
+import { Outlet } from "react-router-dom";
 function App() {
-  async function check() {
-    const posts = await getPublishedPosts();
-    const post = await getPublishedPost(14);
-    console.log(posts);
-    console.log(post);
-  }
-  return <h1 onClick={check}> hello world!</h1>;
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      const data = await getPublishedPosts();
+      console.log(data);
+      setPosts(data);
+    };
+    fetchPosts();
+  }, [setPosts]);
+  return <Outlet context={posts} />;
 }
 
 export default App;
