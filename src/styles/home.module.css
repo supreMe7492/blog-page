@@ -41,7 +41,7 @@
   border-radius: 12px;
 
   padding: 14px;
-  height: 220px; /* IMPORTANT: forces alignment */
+  min-height: 260px; /* IMPORTANT: forces alignment */
 
   display: flex;
   flex-direction: column;
@@ -88,8 +88,29 @@
   color: white;
   font-weight: 600;
 
-  margin-top: auto; /* THIS pushes it to bottom */
+  margin-top: 10px;
   cursor: pointer;
+}
+
+/* CARD META */
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #2a2a2a;
+  margin-top: auto;
+}
+
+.cardAuthor {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.cardDate {
+  color: #808080;
+  font-size: 11px;
 }
 
 

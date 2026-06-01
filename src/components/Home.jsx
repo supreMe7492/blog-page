@@ -5,6 +5,14 @@ function Home() {
   const posts = useOutletContext();
   const nav = useNavigate();
 
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
   return (
     <div className={styles.page}>
       {/* LEFT EMPTY SPACE */}
@@ -21,6 +29,13 @@ function Home() {
                 {post.content.length > 140
                   ? post.content.slice(0, 140) + "..."
                   : post.content}
+              </div>
+
+              <div className={styles.cardMeta}>
+                <span className={styles.cardAuthor}>{post.author?.name}</span>
+                <span className={styles.cardDate}>
+                  {formatDate(post.created_at)}
+                </span>
               </div>
 
               <button
